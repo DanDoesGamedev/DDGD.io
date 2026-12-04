@@ -6,3 +6,4 @@
 - One GitHub issue = one thing. Keep PRs to one issue.
 - Keep the **Quit** link (`href="/"`) back to the hub.
 - `ddgd.json` is the hub card. Keep it valid: `node scripts/validate-manifest.mjs`.
+- Read `specs/design.md` before starting an issue; log choices in `specs/decisions.md` (append-only).
