@@ -46,3 +46,27 @@ The hub scans every **public, non-archived, non-template** DanDoesGamedev repo f
 | `data/` | Content as JSON (cards, units, levels) and `tunables.json` for feel constants |
 | `scripts/validate-manifest.mjs` | Manifest check, run in CI |
 | `.github/workflows/deploy.yml` | Check on PRs; check and deploy on `main` |
+
+## Gameplay screenshots
+
+The hub carousel shows 2-3 gameplay frames per live game, crossfading while its card is focused. They are captured by the hub's **Capture gameplay shots** workflow from the deployed game, using the `shots` block in `ddgd.json`. It re-captures whenever this repo gets a new commit (about 10 minutes later, once Pages has deployed).
+
+```json
+"shots": {
+  "steps":   [ { "click": "#btnPlay" }, { "text": "Level 1" }, { "wait": 3000 } ],
+  "count":   3,
+  "every":   2500,
+  "between": [ { "down": "KeyD" } ],
+  "clip":    "canvas"
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `steps` | Run once after load to get into gameplay: `click` (CSS selector), `text` (click visible text), `wait` (ms), `down` / `up` / `press` (key), `mouse` ([x, y]) |
+| `count` | Frames to save (default 3) |
+| `every` | Ms between frames (default 2500) |
+| `between` | Steps run between frames, e.g. move the player |
+| `clip` | Capture only this element (usually `canvas`) instead of the whole page |
+
+Without a `shots` block a live game falls back to a single `assets/games/<slug>.jpg` on the hub, or a plain colour.
