@@ -67,7 +67,7 @@ One issue = one thing. Order is a suggestion.
 
 | # | Issue | Status |
 |---|---|---|
-| | MVP | Do first |
+| | MVP | Active |
 
 ## 7. Inspiration
 
