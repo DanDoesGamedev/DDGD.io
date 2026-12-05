@@ -31,8 +31,18 @@ The hub scans every **public, non-archived, non-template** DanDoesGamedev repo f
 | `tag` | yes | Short line under the card, e.g. `Walker puzzle · browser` |
 | `detail` | yes | One sentence, max 140 characters |
 | `status` | yes | `live`, `wip` or `hidden` |
+| `version` | yes | e.g. `"1.0"` (no leading v). Shown as tiny `Title v1.0` text bottom-right while playing. Convention: `0.1` new, `0.2` in development, `1.0` live |
 | `order` | no | Lower numbers come first (default 100) |
 | `url` | no | Play link if not this repo's Pages URL (e.g. itch.io) |
+
+## Version badge
+
+`index.html` loads `/ddgd-version.js` from the hub. It reads `title` and `version` from this game's `ddgd.json` and shows them in very small text at the bottom right. Bump `version` when you ship a notable update.
+
+If it covers something of yours:
+
+- **Fixed element in the corner** (e.g. a Quit button): `:root { --ddgd-version-bottom: 40px; }`
+- **Bottom bar that changes height**: add `data-ddgd-bottom-bar` to it; the badge stays above it
 
 ## Layout
 
