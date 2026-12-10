@@ -55,7 +55,21 @@ If it covers something of yours:
 | `.github/ISSUE_TEMPLATE/` | **Epic** (one per game) and **Feature** (one thing per issue) |
 | `data/` | Content as JSON (cards, units, levels) and `tunables.json` for feel constants |
 | `scripts/validate-manifest.mjs` | Manifest check, run in CI |
+| `stack/art/` | Optional art modules (see below). Not deployed |
+| `scripts/art.mjs`, `scripts/validate-art.mjs` | Copy art modules into the game; check `art/art.json` |
 | `.github/workflows/deploy.yml` | Check on PRs; check and deploy on `main` |
+
+## Art modules (optional)
+
+Rendering is swappable: pick a module and the game code stays the same. Modules are **copied** into the game (no build step); the game may edit its copy.
+
+```bash
+node scripts/art.mjs add sprite-static   # copies stack/art/.core + the module into art/modules/, lists it in art/art.json
+node scripts/art.mjs update              # adds new files only; changed files are reported and kept
+node scripts/validate-art.mjs            # modules installed, files exist, match rules resolve
+```
+
+`sprite-static`: one image per sprite, motion faked by squash/stretch/bob/tilt, plus particles. Details, layout and the module contract: [`stack/art/README.md`](stack/art/README.md). Load order is `.core`, then modules, then the game's own `art/modules/.game/` overrides.
 
 ## Gameplay screenshots
 
