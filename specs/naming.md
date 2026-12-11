@@ -1,6 +1,39 @@
-# Backchannel — Naming brainstorm
+# Backchannel — Naming
 
 > Seven great powers, renamed. Dry, British, self-mocking. PDF: `naming.pdf`.
+
+## Locked names
+
+| Power | Name | Leader title | Alternatives |
+|---|---|---|---|
+| Britain | **Brexited Isles** | **The Leaver** | The Apologist, The Understater |
+| Germany | **Underprussia** | **The Bureaucrat** | The Clerk, The Stamper |
+| France | **Gall** | **The Grumbler** | The Striker, The Complainant |
+| Italy | **Roaming Empire** | **The Caretaker** | The Drifter, The Improviser |
+| Austria-Hungary | **Habsbourgeois** | **The Aristocrat** | The Matchmaker, The Patron |
+| Russia | **The Everwinter** | **The Pessimist** | The Hibernator, The Fatalist |
+| Turkey | **(open, see round 3)** | **The Host** | The Haggler, The Procrastinator |
+
+**Spare titles:** The Envoy, The Courtier, The Spymaster, The Attaché, The Fixer, The Schemer, The Turncoat, The Smiler
+
+## Turkey: round 3
+
+| Name | Riffs on | Joke | R | F |
+|---|---|---|---|---|
+| **Constantinopolite** | Constantinople + "constantly polite" | Famous hospitality: pours your tea, smiles, then takes Bulgaria | 4 | 5 |
+| **Byzantime** | Byzantium + "Turkish time" | Meeting at noon means some time before Thursday | 4 | 4 |
+| **Byzantea** | Byzantium + çay (tea) | An empire floating on tulip glasses of tea | 4 | 4 |
+| **Constantinoplenty** | Constantinople + Turkish hospitality | You will not leave until you've eaten. Or surrendered | 4 | 4 |
+| **The Ottomaybe Empire** | Ottoman + "bakarız" (we'll see) | Every proposal gets the national answer: we'll see | 4 | 4 |
+| **Constantinopleasantries** | Constantinople + small talk | Two hours of pleasantries before the knife | 4 | 3 |
+| **The Ottoman Recliner** | The Ottoman (footstool) | Feet up for six centuries; still comfortable | 4 | 3 |
+| **The Hottoman Empire** | Ottoman + hot temper | Shouts over backgammon, hugs over tea | 4 | 3 |
+| **Ottoman Overstay** | Ottoman + legendary guests | Came for one glass of tea; stayed six centuries | 3 | 3 |
+| **The Sublime Pause** | The Sublime Porte | Diplomacy as a very long, very polite silence | 3 | 3 |
+
+---
+
+# Brainstorm archive
 
 **Scores:** R = recognisable (1–5) · F = funny (1–5) · 🆕 = round 2
 
@@ -156,18 +189,18 @@
 | **Constantinople, Eventually** 🆕 | Constantinople | Arrives at its destiny, after lunch | 4 | 3 |
 | **The Sublime Small Talk** 🆕 | Sublime Porte | Two hours of pleasantries before the knife | 3 | 3 |
 
-## Leader titles
+## Leader titles (superseded by single-word titles above)
 
-- **Plenipotentiary Extraordinary and Deeply Unsurprised**
-- **Lord Privy Excuse**
-- **Acting Deputy Head of Unforeseen Consequences**
-- **High Commissioner for Strongly Worded Letters**
-- **Secretary of State for Deniable Telegrams**
-- **Minister Without Excuse** 🆕
-- **Chief Whip of Unanswered Telegrams** 🆕
-- **Under-Secretary for Smiling** 🆕
-- **Keeper of the Privy Grudge** 🆕
-- **Ambassador-at-Large and Increasingly at Sea** 🆕
+- Plenipotentiary Extraordinary and Deeply Unsurprised
+- Lord Privy Excuse
+- Acting Deputy Head of Unforeseen Consequences
+- High Commissioner for Strongly Worded Letters
+- Secretary of State for Deniable Telegrams
+- Minister Without Excuse
+- Chief Whip of Unanswered Telegrams
+- Under-Secretary for Smiling
+- Keeper of the Privy Grudge
+- Ambassador-at-Large and Increasingly at Sea
 
 ## Territory names
 
