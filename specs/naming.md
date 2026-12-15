@@ -4,19 +4,17 @@
 
 ## Locked names
 
-| Power | Name | Leader title | Alternatives |
-|---|---|---|---|
-| Britain | **Brexited Isles** | **The Leaver** | The Apologist, The Understater |
-| Germany | **Underprussia** | **The Bureaucrat** | The Clerk, The Stamper |
-| France | **Gall** | **The Grumbler** | The Striker, The Complainant |
-| Italy | **Roaming Empire** | **The Caretaker** | The Drifter, The Improviser |
-| Austria-Hungary | **Habsbourgeois** | **The Aristocrat** | The Matchmaker, The Patron |
-| Russia | **The Everwinter** | **The Pessimist** | The Hibernator, The Fatalist |
-| Turkey | **(open, see round 3)** | **The Host** | The Haggler, The Procrastinator |
+| Power | Name | Leader title |
+|---|---|---|
+| Britain | **Brexited Isles** | **The Mandarin** |
+| Germany | **Underprussia** | **The Bureaucrat** |
+| France | **Gall** | **The Grumbler** |
+| Italy | **Roaming Empire** | **The Elector** |
+| Austria-Hungary | **Habsbourgeois** | **The Aristocrat** |
+| Russia | **The Everwinter** | **The Pessimist** |
+| Turkey | **Sublime Port Authority** | **The Vizier** |
 
-**Spare titles:** The Envoy, The Courtier, The Spymaster, The Attaché, The Fixer, The Schemer, The Turncoat, The Smiler
-
-## Turkey: round 3
+## Turkey: round 3 (archive, now locked)
 
 | Name | Riffs on | Joke | R | F |
 |---|---|---|---|---|
