@@ -41,14 +41,14 @@ The hub scans every **public, non-archived, non-template** DanDoesGamedev repo f
 
 If it covers something of yours:
 
-- **Fixed element in the corner** (e.g. a Quit button): `:root { --ddgd-version-bottom: 40px; }`
+- **Fixed element in the corner**: `:root { --ddgd-version-bottom: 40px; }`
 - **Bottom bar that changes height**: add `data-ddgd-bottom-bar` to it; the badge stays above it
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `index.html` | Page shell with the **Quit** button back to the hub |
+| `index.html` | Page shell; loads the hub pause menu (Resume / Settings / Return to title / Quit) |
 | `game.js` | Entry point |
 | `specs/design.md` | Design plan: loop, rules, data schemas, MVP, roadmap (template to fill in) |
 | `specs/decisions.md` | Append-only decisions log |
