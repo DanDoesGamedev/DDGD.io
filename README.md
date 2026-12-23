@@ -95,4 +95,6 @@ The hub carousel shows 2-3 gameplay frames per live game, crossfading while its 
 | `between` | Steps run between frames, e.g. move the player |
 | `clip` | Capture only this element (usually `canvas`) instead of the whole page |
 
+**Too heavy to capture?** The capture machine has no graphics card, so a WebGL game can run at a frame a second there. Ship the pictures instead (JPEG, 1280×720, from the real game): `"shots": { "files": ["assets/shots/1.jpg", "assets/shots/2.jpg"] }`. No other field is needed.
+
 Without a `shots` block a live game falls back to a single `assets/games/<slug>.jpg` on the hub, or a plain colour.
