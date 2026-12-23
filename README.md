@@ -39,6 +39,8 @@ The hub scans every **public, non-archived, non-template** DanDoesGamedev repo f
 
 `index.html` loads `/ddgd-version.js` from the hub. It reads `title` and `version` from this game's `ddgd.json` and shows them in very small text at the bottom right. Bump `version` when you ship a notable update.
 
+Each version also gets a git tag, such as `v1.3`, on the commit that set it. The `tag` job in `deploy.yml` does this after a merge to `main`, so nobody has to remember.
+
 If it covers something of yours:
 
 - **Fixed element in the corner**: `:root { --ddgd-version-bottom: 40px; }`
