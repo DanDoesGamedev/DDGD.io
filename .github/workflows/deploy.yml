@@ -41,7 +41,8 @@ jobs:
 
   deploy:
     needs: check
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # Skipped in the template repo itself, which has no Pages site. Games made from it deploy as normal.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.is_template
     runs-on: ubuntu-latest
     environment:
       name: github-pages
