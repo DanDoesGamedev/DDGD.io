@@ -61,6 +61,23 @@ If it covers something of yours:
 | `scripts/art.mjs`, `scripts/validate-art.mjs` | Copy art modules into the game; check `art/art.json` |
 | `.github/workflows/deploy.yml` | Check on PRs; check and deploy on `main` |
 
+## Interface conventions
+
+Every DDGD game answers the same gestures, so players only learn them once. **Cairnhex** has all but the library working in Godot: `src/ui/hold_ring.gd`, `tips.gd`, `info_panel.gd` and `src/input/dir_input.gd` in its repo.
+
+| Do this | Mouse | Touch |
+|---|---|---|
+| Inspect something in the game world | click | long press |
+| Hovertext on an icon or readout | hover or click | tap |
+| Its full popup | double-click or long press | long press or double tap |
+
+- **Long press** always shows a gauge: a ring drawn in code, outline only, smaller than what it is on. It starts translucent and brightens as it fills.
+  - Default 400 ms, from `long_press_ms` in `data/tunables.json`, with a dev option.
+  - Released early, it drains at twice the speed it filled. Moving into a swipe cancels it.
+- **Hovertext and popups are for display elements only** (stats, icons, conditions, bars). Never on a button: the same press would work the button.
+- **Info panel:** shows whatever is selected, the player by default on desktop. `i` opens the details, `X` closes it.
+- **Library:** games with content to discover have a menu of everything met so far, in tabs by area (enemies, items and so on). Entries unlock as the player meets them.
+
 ## Art modules (optional)
 
 Rendering is swappable: pick a module and the game code stays the same. Modules are **copied** into the game (no build step); the game may edit its copy.
