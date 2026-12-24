@@ -67,13 +67,15 @@ Every DDGD game answers the same gestures, so players only learn them once. **Ca
 
 | Do this | Mouse | Touch |
 |---|---|---|
-| Inspect something in the game world | click | long press |
+| Inspect something in the game world | right-click | long press |
 | Hovertext on an icon or readout | hover or click | tap |
-| Its full popup | double-click or long press | long press or double tap |
+| Its full popup | right-click, double-click or long press | long press or double tap |
 
 - **Long press** always shows a gauge: a ring drawn in code, outline only, smaller than what it is on. It starts translucent and brightens as it fills.
   - Default 400 ms, from `long_press_ms` in `data/tunables.json`, with a dev option.
   - Released early, it drains at twice the speed it filled. Moving into a swipe cancels it.
+  - Once full, it acts and is gone at once: no draining.
+- **Left click is for playing** (move, use, attack), so it never needs a double-click.
 - **Hovertext and popups are for display elements only** (stats, icons, conditions, bars). Never on a button: the same press would work the button.
 - **Info panel:** shows whatever is selected, the player by default on desktop. `i` opens the details, `X` closes it.
 - **Library:** games with content to discover have a menu of everything met so far, in tabs by area (enemies, items and so on). Entries unlock as the player meets them.
