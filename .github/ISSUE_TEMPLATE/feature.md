@@ -15,6 +15,8 @@ labels: addition
 
 ## Done when
 - [ ]
+- [ ] Works by touch at 390×844
+- [ ] New words are in `data/`, and `node scripts/check-data.mjs` passes
 
 ## Data or code?
 - [ ] Data only (new row in `data/*.json`)

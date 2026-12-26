@@ -1,0 +1,32 @@
+{
+  "_about": "Every word of the interface, by screen. Code reads it with t('menu.play'); {name} is filled in. To reword or translate, edit only this file. Names of settings and controls are here too: settings.<id>, settings.<id>_tip, controls.<id>.",
+  "menu": { "title": "New DDGD game", "play": "Play", "settings": "Settings", "library": "Library", "help": "How to play", "credits": "Credits", "quit": "Quit game", "back": "Back", "skip": "Skip", "again": "Play again", "to_title": "Return to title", "debug": "Debug", "stage": "Game. Move with {move}." },
+  "help": {
+    "keyboard": "Move with {up} {left} {down} {right}. Pick up everything that shines.",
+    "touch": "Drag anywhere to move. Pick up everything that shines."
+  },
+  "hud": { "found": "{n} of {total}", "new_entry": "New library entry: {name}", "picked_up": "Picked up: {name}" },
+  "story": {
+    "intro": ["Replace this with how the story starts.", "One line for each picture or beat."],
+    "outro": ["Replace this with how the story ends."]
+  },
+  "results": { "title": "All found", "time": "Time: {time}s", "best": "Best: {time}s", "new_best": "New best!", "debug": "Debug tools were used, so this run is not recorded." },
+  "library": { "unknown": "???", "count": "Found {n} of {total}", "scores": "Scores", "no_score": "Not finished yet" },
+  "level": { "high": "High", "medium": "Medium", "low": "Low" },
+  "stat": { "speed": "Speed", "danger": "Danger" },
+  "difficulty": { "easy": "Easy", "normal": "Normal", "hard": "Hard" },
+  "tabs": { "sound": "Sound", "display": "Display", "game": "Game", "controls": "Controls", "access": "Accessibility", "extras": "Extras" },
+  "settings": {
+    "master": "Overall volume", "music": "Music", "ambience": "Ambience", "sfx": "Sound effects", "mute": "Mute everything",
+    "text_size": "Text size", "brightness": "Brightness",
+    "difficulty": "Difficulty", "difficulty_tip": "Can only be changed between games.",
+    "reset_help": "Show the tutorial again", "reset_help_tip": "How to play opens by itself the next time you press Play.", "done": "Done",
+    "keys": "Keys", "keys_tip": "Press a key's button, then the new key. A key that is already taken swaps places. Escape cancels.", "press_key": "Press a key", "reset_keys": "Reset to defaults",
+    "touch_stick": "Touch stick size",
+    "reduced_motion": "Reduce motion and flashing", "high_contrast": "High contrast", "captions": "Captions", "captions_tip": "Shows important sounds and events as words.",
+    "play_intro": "Play intro", "play_outro": "Play outro", "view_credits": "View credits",
+    "debug": "Debug mode", "debug_tip": "For developers. Runs that use it are not recorded."
+  },
+  "controls": { "up": "Up", "down": "Down", "left": "Left", "right": "Right", "debug": "Debug menu" },
+  "debug": { "win": "Win now", "unlock": "Unlock library", "copy": "Copy tunables", "copied": "Copied", "copy_failed": "Could not copy", "speed": "Game speed" }
+}

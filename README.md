@@ -9,9 +9,11 @@ Each game gets its own repo, its own page at `https://dandoesgamedev.github.io/<
 2. **Settings → Pages → Source: GitHub Actions** (one-time; the workflow can't switch this on itself).
 3. Edit `ddgd.json` (title, tag, detail). Set `"status": "live"` when it's ready to show.
 4. Replace `REPO` in `index.html`'s Open Graph tags; add a 1200×630 `og.jpg`.
-5. Fill in `specs/design.md` (copy of the design template) and open issues from the **Epic** and **Feature** templates.
-6. Push to `main`. The **Check and deploy** workflow publishes the page.
-7. The hub lists the game on its next hourly **Sync games** run (or run it by hand in the hub repo's Actions tab).
+5. Set the look: tokens at the top of `style.css`. Write the words in `data/text.json`, the people in `data/credits.json` and `CREDITS.md`, and check the licence in `LICENSE`.
+6. Replace the example game at the bottom of `game.js`; keep the screens around it. Tick off [`specs/standards.md`](specs/standards.md).
+7. Fill in `specs/design.md` (copy of the design template) and open issues from the **Epic** and **Feature** templates.
+8. Push to `main`. The **Check and deploy** workflow publishes the page.
+9. The hub lists the game on its next hourly **Sync games** run (or run it by hand in the hub repo's Actions tab).
 
 ## How the hub finds games
 
@@ -51,15 +53,39 @@ If it covers something of yours:
 | Path | What |
 |---|---|
 | `index.html` | Page shell; loads the hub pause menu (Resume / Settings / Return to title / Quit) |
-| `game.js` | Entry point |
+| `game.js` | Entry point: wires the screens together, then a small example game to replace |
+| `style.css` | The game's look. Tokens at the top drive every screen, the canvas and the pause menu |
+| `shell/` | The parts every game needs (see *What a new game starts with*) |
+| `specs/standards.md` | What every game must have, and where the template does it |
+| `CREDITS.md`, `LICENSE` | Who made what, and CC BY-NC 4.0 by default |
 | `specs/design.md` | Design plan: loop, rules, data schemas, MVP, roadmap (template to fill in) |
 | `specs/decisions.md` | Append-only decisions log |
 | `.github/ISSUE_TEMPLATE/` | **Epic** (one per game) and **Feature** (one thing per issue) |
 | `data/` | Content as JSON (cards, units, levels) and `tunables.json` for feel constants |
 | `scripts/validate-manifest.mjs` | Manifest check, run in CI |
+| `scripts/check-data.mjs` | Words, settings, controls, library and credits check, run in CI |
 | `stack/art/` | Optional art modules (see below). Not deployed |
 | `scripts/art.mjs`, `scripts/validate-art.mjs` | Copy art modules into the game; check `art/art.json` |
 | `.github/workflows/deploy.yml` | Check on PRs; check and deploy on `main` |
+
+## What a new game starts with
+
+Title, intro, first-time help, play, pause, outro, results, settings, library and credits all work from the first commit. To change what they show, edit the data:
+
+| To change | Edit | Code |
+|---|---|---|
+| Any word on screen, or a translation | `data/text.json` | `shell/text.js`: `t('hud.found', { n, total })` |
+| A setting (tabs: Sound, Display, Game, Controls, Accessibility, Extras) | `data/settings.json` | `shell/settings.js`: `get('captions')` |
+| Default keys; players can remap them | `data/controls.json` | `shell/input.js`: `axis()`, `on('debug', fn)` |
+| Difficulty | `data/difficulty.json`, only the tunables it changes | `game.js` |
+| Library entries | `data/library.json` | `shell/library.js`: `meet('star')` |
+| Credits | `data/credits.json` | `game.js` |
+| Feel, live in play | Debug menu: a slider for every number in `data/tunables.json`, then *Copy tunables* | `shell/debug.js` |
+
+- **Debug menu:** Settings > Extras > Debug mode, or `?debug` in the address. Then the `` ` `` key or the Debug button.
+- **Sound:** connect to `bus('music')`, `bus('ambience')` or `bus('sfx')` from `shell/sound.js`, so the sliders work.
+- **Saved data:** only through `shell/store.js`. Every game shares one origin, so its keys carry the game's name.
+- **To try it locally:** `python3 -m http.server`. The pause menu comes from the hub, so it only appears once deployed.
 
 ## Interface conventions
 
@@ -76,9 +102,12 @@ Every DDGD game answers the same gestures, so players only learn them once. **Ca
   - Released early, it drains at twice the speed it filled. Moving into a swipe cancels it.
   - Once full, it acts and is gone at once: no draining.
 - **Left click is for playing** (move, use, attack), so it never needs a double-click.
-- **Hovertext and popups are for display elements only** (stats, icons, conditions, bars). Never on a button: the same press would work the button.
+- **Hovertext and popups are for display elements** (stats, icons, conditions, bars).
+- **On a button, hovertext is for the mouse only:** a short tip and its key. Never on tap or long press, because the same press would work the button. So nothing a touch player needs may be only in there.
+- **Button text never changes to show state** and never carries a key. Selected is a colour, new is a red dot, "press again to confirm" turns the button red.
+- **Games where you select units:** left click selects, then orders. Right-click on empty ground lets go.
 - **Info panel:** shows whatever is selected, the player by default on desktop. `i` opens the details, `X` closes it.
-- **Library:** games with content to discover have a menu of everything met so far, in tabs by area (enemies, items and so on). Entries unlock as the player meets them.
+- **Library:** games with content to discover have a menu of everything met so far, in tabs by area (enemies, items and so on). Entries unlock as the player meets them. Until then: a grey outline, `???` and one teaser line. Stats read high, medium or low.
 
 ## Art modules (optional)
 

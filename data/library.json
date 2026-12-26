@@ -1,0 +1,9 @@
+{
+  "_about": "One tab per area, one entry per thing the player can meet. Until it is met only the teaser shows. Stats are high, medium or low, never numbers. In this example an entry is also what gets picked up.",
+  "tabs": [
+    { "id": "things", "name": "Things", "entries": [
+      { "id": "star", "name": "Star", "icon": "★", "teaser": "Something small that shines.", "text": "It stays where it fell. Walk over it to pick it up.", "stats": { "speed": "low", "danger": "low" } },
+      { "id": "comet", "name": "Comet", "icon": "☄", "teaser": "Something that will not hold still.", "text": "It drifts from side to side. Wait for it, do not chase it.", "stats": { "speed": "medium", "danger": "low" } }
+    ] }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "_about": "One action per row: the keys that do it by default (KeyboardEvent.code). The player can change the first. Escape is reserved for the pause menu. Names are in text.json under controls.",
+  "up": ["KeyW", "ArrowUp"],
+  "down": ["KeyS", "ArrowDown"],
+  "left": ["KeyA", "ArrowLeft"],
+  "right": ["KeyD", "ArrowRight"],
+  "debug": ["Backquote"]
+}

@@ -56,6 +56,15 @@ flowchart LR
   T[Title] --> P[Play] --> R[Result] --> T
 ```
 
+The shell gives you title, intro, help, pause, outro, results, settings, library and credits. List only what this game adds or changes.
+
+### Phone and more players
+
+| | Plan, or why not |
+|---|---|
+| Phone: how each action works by touch | |
+| Two or more players: same screen, online, or neither | |
+
 ## 5. MVP (first build)
 
 - [ ] Smallest playable thing

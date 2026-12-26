@@ -1,0 +1,9 @@
+{
+  "_about": "The credits screen, in this order. Anything from someone else needs its author, licence and link here and in CREDITS.md.",
+  "lines": [
+    { "role": "Design", "name": "Daniel Newby" },
+    { "role": "Code", "name": "Claude" },
+    { "role": "Code, when Claude did it wrong", "name": "Daniel Newby" }
+  ],
+  "licence": { "name": "CC BY-NC 4.0", "url": "https://creativecommons.org/licenses/by-nc/4.0/" }
+}
