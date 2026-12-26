@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>New Game</title>
   <!-- Open Graph: replace REPO with this repo's name; add a 1200x630 og.jpg -->
   <meta property="og:type" content="website">
@@ -12,17 +12,39 @@
   <meta property="og:url" content="https://dandoesgamedev.github.io/REPO/">
   <meta property="og:image" content="https://dandoesgamedev.github.io/REPO/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <style>
-    html, body { margin: 0; height: 100%; background: #070b18; color: #e6ecff; font-family: system-ui, sans-serif; }
-    canvas { display: block; width: 100%; height: 100%; }
-  </style>
   <script src="/ddgd-menu.js"></script>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas id="game"></canvas>
+  <!-- Words come from data/text.json through data-t. Never type any here. -->
+  <canvas id="game" role="img"></canvas>
+  <div id="hud" hidden></div>
+  <div id="toast" role="status"></div>
+  <div id="caption" role="status"></div>
+
+  <section class="screen" id="title" hidden><div>
+    <h1 data-t="menu.title"></h1>
+    <button class="main" id="btnPlay" data-t="menu.play"></button>
+    <button data-go="settings" data-t="menu.settings"></button>
+    <button data-go="library" data-t="menu.library"></button>
+    <button data-go="help" data-t="menu.help"></button>
+    <button data-go="credits" data-t="menu.credits"></button>
+    <a class="ddgd-quit" href="/" data-t="menu.quit"></a>
+  </div></section>
+  <section class="screen" id="settings" hidden><div><h2 data-t="menu.settings"></h2><div class="box"></div><button data-back data-t="menu.back"></button></div></section>
+  <section class="screen" id="library" hidden><div><h2 data-t="menu.library"></h2><div class="box"></div><button data-back data-t="menu.back"></button></div></section>
+  <section class="screen" id="help" hidden><div><h2 data-t="menu.help"></h2><p id="helpText"></p><button data-back data-t="menu.back"></button></div></section>
+  <section class="screen" id="credits" hidden><div><h2 data-t="menu.credits"></h2><div class="box"></div><button data-back data-t="menu.back"></button></div></section>
+  <section class="screen" id="story" hidden><div><div class="box" aria-live="polite"></div><button id="btnSkip" data-t="menu.skip"></button></div></section>
+  <section class="screen" id="results" hidden><div>
+    <h2 data-t="results.title"></h2><p id="resultText"></p>
+    <button class="main" id="btnAgain" data-t="menu.again"></button>
+    <button data-go="title" data-t="menu.to_title"></button>
+  </div></section>
+
+  <button id="btnDebug" data-t="menu.debug" hidden></button>
+  <div id="debug" hidden></div>
   <script type="module" src="game.js"></script>
-  <!-- Pause menu: replace title/playing once the game has its own title screen -->
-  <script>window.DDGDMenu?.setup({ playing: () => true, title: {} });</script>
   <script src="/ddgd-version.js" defer></script>
 </body>
 </html>

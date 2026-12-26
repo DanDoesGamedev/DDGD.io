@@ -1,4 +1,9 @@
 {
-  "background": "#070b18",
-  "accent": "#22d3ee"
+  "_about": "Feel constants. Every number here gets a slider in the debug menu.",
+  "long_press_ms": 400,
+  "player_speed": 240,
+  "player_size": 14,
+  "pickup_radius": 30,
+  "comet_speed": 1.2,
+  "toast_ms": 3400
 }

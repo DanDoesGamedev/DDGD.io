@@ -1,0 +1,6 @@
+{
+  "_about": "Each preset lists only the tunables.json values it changes.",
+  "easy": { "player_speed": 320 },
+  "normal": {},
+  "hard": { "player_speed": 170 }
+}

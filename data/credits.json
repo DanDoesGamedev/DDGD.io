@@ -1,0 +1,9 @@
+{
+  "_about": "The credits screen, in this order. Anything from someone else needs its author, licence and link here and in CREDITS.md. licence is what the player reads about this game: match it to LICENSE. Add a url if the licence has a page.",
+  "lines": [
+    { "role": "Design", "name": "Daniel Newby" },
+    { "role": "Code", "name": "Claude" },
+    { "role": "Code, when Claude did it wrong", "name": "Daniel Newby" }
+  ],
+  "licence": { "name": "© 2026 Daniel Newby. All rights reserved." }
+}
