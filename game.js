@@ -36,7 +36,7 @@ const fill = { // what a screen shows is drawn each time it opens
   } }),
   library: () => drawLibrary(box('library'), data.settings.tabs.flatMap(q => q.rows).find(r => r.id === 'difficulty').options.map(d => [t('difficulty.' + d), load('best', {})[d] ? t('results.best', { time: load('best', {})[d] }) : t('library.no_score')])),
   help: () => { $('helpText').textContent = isTouch() ? t('help.touch') : t('help.keyboard', Object.fromEntries(['up', 'down', 'left', 'right'].map(a => [a, mainKey(a)]))); },
-  credits: () => box('credits').replaceChildren(...data.credits.lines.map(c => el('p', {}, el('small', {}, c.role), el('br'), c.name)), el('a', { href: data.credits.licence.url, style: 'color: var(--accent)' }, data.credits.licence.name)),
+  credits: () => box('credits').replaceChildren(...data.credits.lines.map(c => el('p', {}, el('small', {}, c.role), el('br'), c.name)), data.credits.licence.url ? el('a', { href: data.credits.licence.url, style: 'color: var(--accent)' }, data.credits.licence.name) : el('p', {}, data.credits.licence.name)),
 };
 for (const b of document.querySelectorAll('[data-go]')) b.onclick = () => go(b.dataset.go);
 for (const b of document.querySelectorAll('[data-back]')) b.onclick = back;

@@ -15,4 +15,4 @@ Keep this the same as `data/credits.json`, which the credits screen shows.
 
 ## Licence
 
-[CC BY-NC 4.0](LICENSE). Anything listed above keeps its own licence.
+See [LICENSE](LICENSE). Anything listed above keeps its own licence.

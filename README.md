@@ -9,7 +9,7 @@ Each game gets its own repo, its own page at `https://dandoesgamedev.github.io/<
 2. **Settings → Pages → Source: GitHub Actions** (one-time; the workflow can't switch this on itself).
 3. Edit `ddgd.json` (title, tag, detail). Set `"status": "live"` when it's ready to show.
 4. Replace `REPO` in `index.html`'s Open Graph tags; add a 1200×630 `og.jpg`.
-5. Set the look: tokens at the top of `style.css`. Write the words in `data/text.json`, the people in `data/credits.json` and `CREDITS.md`, and check the licence in `LICENSE`.
+5. Set the look: tokens at the top of `style.css`. Write the words in `data/text.json`, the people in `data/credits.json` and `CREDITS.md`, and choose the [licence](#licence).
 6. Replace the example game at the bottom of `game.js`; keep the screens around it. Tick off [`specs/standards.md`](specs/standards.md).
 7. Fill in `specs/design.md` (copy of the design template) and open issues from the **Epic** and **Feature** templates.
 8. Push to `main`. The **Check and deploy** workflow publishes the page.
@@ -57,7 +57,7 @@ If it covers something of yours:
 | `style.css` | The game's look. Tokens at the top drive every screen, the canvas and the pause menu |
 | `shell/` | The parts every game needs (see *What a new game starts with*) |
 | `specs/standards.md` | What every game must have, and where the template does it |
-| `CREDITS.md`, `LICENSE` | Who made what, and CC BY-NC 4.0 by default |
+| `CREDITS.md`, `LICENSE` | Who made what, and the licence each game chooses |
 | `specs/design.md` | Design plan: loop, rules, data schemas, MVP, roadmap (template to fill in) |
 | `specs/decisions.md` | Append-only decisions log |
 | `.github/ISSUE_TEMPLATE/` | **Epic** (one per game) and **Feature** (one thing per issue) |
@@ -86,6 +86,17 @@ Title, intro, first-time help, play, pause, outro, results, settings, library an
 - **Sound:** connect to `bus('music')`, `bus('ambience')` or `bus('sfx')` from `shell/sound.js`, so the sliders work.
 - **Saved data:** only through `shell/store.js`. Every game shares one origin, so its keys carry the game's name.
 - **To try it locally:** `python3 -m http.server`. The pause menu comes from the hub, so it only appears once deployed.
+
+## Licence
+
+Every game has a licence, chosen for that game. There is no default: until one is chosen, `LICENSE` says all rights reserved, and `check-data.mjs` fails if the game is set to `live`. Write the choice in `LICENSE`, `licence` in `data/credits.json`, and `specs/decisions.md`.
+
+| If you want | Use |
+|---|---|
+| Free to play, but not to share or redistribute; may be sold later | All rights reserved, with a line that says anyone may play it on its official page |
+| Others may share and change it with credit, but not sell it | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+
+**Before selling a game**, check that every asset in `CREDITS.md` allows commercial use.
 
 ## Interface conventions
 

@@ -59,6 +59,8 @@ for (const e of library.tabs.flatMap(q => q.entries)) {
 }
 if (!credits.lines?.length || !credits.licence?.name) errors.push('credits.json needs lines and a licence');
 
+if (/NOT CHOSEN YET/.test(read('LICENSE')) && JSON.parse(read('ddgd.json')).status === 'live') errors.push('LICENSE: choose a licence before the game goes live (README, "Licence")');
+
 stopIfErrors();
 console.log(`data OK: ${rows(text).reduce((n, [, g]) => n + rows(g).length, 0)} texts, ${list.length} settings, ${ids.size} library entries`);
 function stopIfErrors() { if (errors.length) { errors.forEach(e => console.error(e)); process.exit(1); } }

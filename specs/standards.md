@@ -12,7 +12,7 @@ What every DDGD game has. The Snowmen is the reference for quality (Dan, 2026-12
 | Accessibility | Text size, high contrast, reduced motion and flashing (follows the device at first), captions. Never colour alone. Everything works by keyboard, with a visible focus | Accessibility tab, `say()` in `game.js` | settings only |
 | Remappable controls | A taken key swaps places. Escape is reserved. On-screen text shows the player's own keys | `data/controls.json` | yes |
 | Intro and outro | Skippable from the first second. Once seen, they can be replayed from Settings > Extras | `story` in `data/text.json` | no |
-| Credits and licence | In the game and in the repo. Everything from someone else has its author, licence and link | `data/credits.json`, `CREDITS.md`, `LICENSE` | they exist |
+| Credits and licence | In the game and in the repo. Each game chooses its own licence before it goes live. Everything from someone else has its author, licence and link | `data/credits.json`, `CREDITS.md`, `LICENSE` | they exist, and a live game has chosen |
 | Debug menu | Off by default, reachable by key and by touch. Can win, unlock, spawn and tune. A run that used it sets no score | `shell/debug.js` | the setting exists |
 | Own look | One theme for every screen, the pause menu included | Tokens in `style.css` | no |
 | Plain title screen | The game's name and the buttons. No subtitle, slogan or mood line | `#title` in `index.html` | yes |
