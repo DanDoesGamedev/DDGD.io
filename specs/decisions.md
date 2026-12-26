@@ -16,3 +16,4 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | 2026-12-26 | Keys can be remapped; a taken key swaps places; Escape is reserved | Dan's list, and how The Snowmen does it | The "none" recommendation in #15 |
 | 2026-12-26 | A button may have hovertext for the mouse: a tip and its key. Still never on tap or long press | Every button in The Snowmen has one | "Never on a button" in the 2026-12-23 conventions |
 | 2026-12-26 | New games start as CC BY-NC 4.0 | Same as The Snowmen; change `LICENSE` and `data/credits.json` per game | |
+| 2026-12-26 | Title screens have no subtitle or tagline, only the name and the buttons. `check-data.mjs` fails on any other text there | Dan: does not like the AI-style tagline | |

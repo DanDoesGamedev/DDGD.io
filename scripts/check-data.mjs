@@ -29,6 +29,9 @@ for (const [, key] of html.matchAll(/data-t="([\w.]+)"/g)) { used.add(key); need
 for (const m of html.replace(/<!--[\s\S]*?-->|<head>[\s\S]*<\/head>|<script[\s\S]*?<\/script>/g, '').matchAll(/>([^<]*[A-Za-z][^<]*)</g)) errors.push(`index.html: move "${m[1].trim()}" into text.json`);
 for (const [g, words] of rows(text)) if (!groups.has(g)) for (const [k] of rows(words)) if (!used.has(`${g}.${k}`)) errors.push(`text.json: nothing uses "${g}.${k}"`);
 
+const title = html.match(/<section[^>]*id="title"[\s\S]*?<\/section>/)?.[0] ?? '';
+for (const [, tag] of title.matchAll(/<(\w+)[^>]*\sdata-t=/g)) if (!['h1', 'button', 'a'].includes(tag)) errors.push(`index.html: the title screen has a <${tag}> with words; only the name and the buttons go there`);
+
 // --- settings, controls, difficulty ---
 const list = settings.tabs.flatMap(q => q.rows);
 for (const q of settings.tabs) need('tabs.' + q.id, 'settings.json');

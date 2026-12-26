@@ -15,6 +15,7 @@ What every DDGD game has. The Snowmen is the reference for quality (Dan, 2026-12
 | Credits and licence | In the game and in the repo. Everything from someone else has its author, licence and link | `data/credits.json`, `CREDITS.md`, `LICENSE` | they exist |
 | Debug menu | Off by default, reachable by key and by touch. Can win, unlock, spawn and tune. A run that used it sets no score | `shell/debug.js` | the setting exists |
 | Own look | One theme for every screen, the pause menu included | Tokens in `style.css` | no |
+| Plain title screen | The game's name and the buttons. No subtitle, slogan or mood line | `#title` in `index.html` | yes |
 | Data in JSON | Content, feel, sounds and difficulty are rows in `data/` that can be changed without code. `_about` in a file explains it; keys starting with `_` are notes | `data/` | yes |
 | Words in JSON | Every word, so the game can be translated and read aloud | `data/text.json` | yes |
 | Library | Tabs. Not met yet: outline, `???`, one teaser line. Met: picture, description, stats as high, medium or low, and how it changes with the number of players. Has the best scores. A short message says when an entry is new | `data/library.json` | yes |
