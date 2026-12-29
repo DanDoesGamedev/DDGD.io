@@ -41,7 +41,7 @@ The hub scans every **public, non-archived, non-template** DanDoesGamedev repo f
 
 `index.html` loads `/ddgd-version.js` from the hub. It reads `title` and `version` from this game's `ddgd.json` and shows them in very small text at the bottom right. Bump `version` when you ship a notable update.
 
-Each version also gets a git tag, `alpha-v0.2`, `beta-v1.3` or `release-v1.0.0`, on the commit that set it. A full release starts at `1.0.0`, not from the beta number. The `tag` job in `deploy.yml` does this after a merge to `main`, so nobody has to remember.
+Each version also gets a git tag, `alpha-v0.0.2`, `beta-v0.1.3` or `release-v1.0.0`, on the commit that set it. A full release starts at `1.0.0`, not from the beta number. The `tag` job in `deploy.yml` does this after a merge to `main`, so nobody has to remember.
 
 If it covers something of yours:
 
