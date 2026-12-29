@@ -8,7 +8,7 @@ What every DDGD game has. The Snowmen is the reference for quality (Dan, 2026-12
 
 | Standard | What it means | In the template | Checked |
 |---|---|---|---|
-| Settings | Tabs. Volume per kind of sound with a percentage, difficulty, display, controls. Same screen from the title and the pause menu; things that would change a score are locked during play | `data/settings.json` | yes |
+| Settings | Tabs. Volume per kind of sound with a percentage, a sound test (every sound by name, a play button and its own level), export and import of settings, difficulty, display, controls. Same screen from the title and the pause menu; things that would change a score are locked during play | `data/settings.json` | yes |
 | Accessibility | Text size, high contrast, reduced motion and flashing (follows the device at first), captions. Never colour alone. Everything works by keyboard, with a visible focus | Accessibility tab, `say()` in `game.js` | settings only |
 | Remappable controls | A taken key swaps places. Escape is reserved. On-screen text shows the player's own keys | `data/controls.json` | yes |
 | Intro and outro | Skippable from the first second. Once seen, they can be replayed from Settings > Extras | `story` in `data/text.json` | no |

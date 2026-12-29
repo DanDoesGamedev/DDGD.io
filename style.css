@@ -36,6 +36,11 @@ button:disabled { opacity: .5; cursor: default; }
 .row label input[type=range], #debug input { grid-column: 1 / -1; width: 100%; height: 28px; accent-color: var(--accent); }
 .switch input { width: 26px; height: 26px; accent-color: var(--accent); }
 .keys button { min-width: 120px; }
+.fx { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.fx button { flex: none; width: 44px; padding: 0; }
+.fx span { flex: 1; min-width: 0; }
+.fx input { flex: none; width: 96px; accent-color: var(--accent); }
+.fx output { min-width: 3.2em; text-align: right; }
 .entry { flex-direction: row; gap: 14px; }
 .icon { width: 56px; height: 56px; flex: none; display: grid; place-items: center; font-size: 2rem; color: var(--accent); background: var(--panel); border-radius: var(--round); }
 .unmet .icon { color: transparent; text-shadow: 0 0 0 #6b7590; } /* only the outline of what it is */

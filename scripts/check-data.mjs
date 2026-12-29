@@ -7,7 +7,7 @@ const errors = [], read = f => readFileSync(f, 'utf8'), data = {};
 for (const f of readdirSync('data').filter(f => f.endsWith('.json'))) {
   try { data[f.slice(0, -5)] = JSON.parse(read(`data/${f}`)); } catch (e) { errors.push(`data/${f}: ${e.message}`); }
 }
-for (const f of ['text', 'settings', 'controls', 'difficulty', 'library', 'credits', 'tunables']) if (!data[f] && !errors.some(e => e.startsWith(`data/${f}.json`))) errors.push(`data/${f}.json is missing`);
+for (const f of ['text', 'settings', 'controls', 'difficulty', 'library', 'credits', 'tunables', 'sounds']) if (!data[f] && !errors.some(e => e.startsWith(`data/${f}.json`))) errors.push(`data/${f}.json is missing`);
 for (const f of ['LICENSE', 'CREDITS.md']) if (!existsSync(f)) errors.push(`${f} is missing`);
 stopIfErrors();
 
@@ -37,11 +37,11 @@ const list = settings.tabs.flatMap(q => q.rows);
 for (const q of settings.tabs) need('tabs.' + q.id, 'settings.json');
 for (const r of list) {
   need('settings.' + r.id, 'settings.json');
-  if (!['range', 'toggle', 'choice', 'keys', 'action'].includes(r.type)) errors.push(`settings.json: "${r.id}" has an unknown type`);
+  if (!['range', 'toggle', 'choice', 'keys', 'action', 'soundtest', 'backup'].includes(r.type)) errors.push(`settings.json: "${r.id}" has an unknown type`);
   if (['range', 'toggle', 'choice'].includes(r.type) && r.default === undefined) errors.push(`settings.json: "${r.id}" needs a default`);
   if (r.type === 'choice') { if (!r.options.includes(r.default)) errors.push(`settings.json: "${r.id}" starts on something that is not an option`); for (const o of r.options) need(`${r.id}.${o}`, 'settings.json'); }
 }
-for (const id of ['master', 'music', 'sfx', 'mute', 'text_size', 'reduced_motion', 'high_contrast', 'captions', 'keys', 'view_credits', 'debug']) if (!list.some(r => r.id === id)) errors.push(`settings.json: every game has "${id}"`);
+for (const id of ['master', 'music', 'sfx', 'mute', 'text_size', 'reduced_motion', 'high_contrast', 'captions', 'keys', 'view_credits', 'debug', 'sound_test', 'backup']) if (!list.some(r => r.id === id)) errors.push(`settings.json: every game has "${id}"`);
 const taken = {};
 for (const [action, codes] of rows(controls)) {
   need('controls.' + action, 'controls.json');
@@ -49,6 +49,10 @@ for (const [action, codes] of rows(controls)) {
 }
 for (const [id, changes] of rows(difficulty)) for (const k of Object.keys(changes)) if (!(k in tunables)) errors.push(`difficulty.json: "${id}" changes "${k}", which is not in tunables.json`);
 for (const o of list.find(r => r.id === 'difficulty')?.options ?? []) if (!difficulty[o]) errors.push(`difficulty.json has no "${o}"`);
+
+// --- sounds ---
+for (const [id, s] of rows(data.sounds)) { if (!s.name || !['music', 'ambience', 'sfx'].includes(s.bus)) errors.push(`sounds.json: "${id}" needs a name and a bus`); if (s.file ? !existsSync(s.file) : !(s.pitch && s.secs)) errors.push(`sounds.json: "${id}" needs a file that exists, or a pitch and secs`); }
+for (const f of scripts) for (const [, id] of read(f).matchAll(/\bplay\('(\w+)'\)/g)) if (!data.sounds[id]) errors.push(`${f}: sounds.json has no "${id}"`);
 
 // --- library, credits ---
 const ids = new Set();

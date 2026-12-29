@@ -1,0 +1,5 @@
+{
+  "_about": "Every sound effect by name: one row here is one sound, listed in Settings > Sound > Sound test with its own level. file: a recording; without one, or if it fails to load, a short tone of pitch (Hz) for secs. bus: music, ambience or sfx.",
+  "click":   { "name": "Button press", "bus": "sfx", "pitch": 520, "secs": 0.07 },
+  "pickup":  { "name": "Pick up", "bus": "sfx", "pitch": 880, "secs": 0.2 }
+}
