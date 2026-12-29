@@ -5,16 +5,16 @@ import { el, isTouch } from './shell/dom.js';
 import { get, onChange, setupSettings, drawSettings } from './shell/settings.js';
 import { axis, letGo, mainKey, on, setupInput, stickNow } from './shell/input.js';
 import { drawLibrary, entries, meet, setupLibrary } from './shell/library.js';
-import { blip } from './shell/sound.js';
+import { play, setupSounds } from './shell/sound.js';
 import { debugOn, drawDebug, speed } from './shell/debug.js';
 
-const files = ['text', 'settings', 'controls', 'difficulty', 'library', 'credits', 'tunables'];
+const files = ['text', 'settings', 'controls', 'difficulty', 'library', 'credits', 'tunables', 'sounds'];
 const data = Object.fromEntries(await Promise.all(files.map(async f => [f, await fetch(`data/${f}.json`).then(r => r.json())])));
 const $ = id => document.getElementById(id), box = id => document.querySelector(`#${id} .box`);
 const canvas = $('game'), ctx = canvas.getContext('2d');
 const T = {}; // the tunables in use: data/tunables.json with the difficulty's changes on top
 
-setText(data.text); setupSettings(data.settings); setupInput(data.controls, canvas); setupLibrary(data.library); applyText(document);
+setText(data.text); setupSettings(data.settings); setupInput(data.controls, canvas); setupLibrary(data.library); setupSounds(data.sounds); applyText(document);
 
 // --- screens: 'play' is the game itself, everything else is a <section> in index.html ---
 let state = 'title', from = 'title', inPlay = false;
@@ -40,7 +40,7 @@ const fill = { // what a screen shows is drawn each time it opens
 };
 for (const b of document.querySelectorAll('[data-go]')) b.onclick = () => go(b.dataset.go);
 for (const b of document.querySelectorAll('[data-back]')) b.onclick = back;
-addEventListener('click', e => { if (e.target.closest('button')) blip(); });
+addEventListener('click', e => { if (e.target.closest('button') && !e.target.closest('.fx')) play('click'); });
 addEventListener('keydown', e => { if (e.key === 'Escape') { if (state === 'story') endStory(); else if (document.querySelector(`#${state} [data-back]`)) back(); } });
 
 // Intro and outro: one line at a time, always skippable, kept in Settings > Extras once seen.
@@ -64,7 +64,7 @@ $('btnPlay').onclick = begin; $('btnAgain').onclick = () => start();
 const timers = {};
 function flash(id, words) { $(id).textContent = words; clearTimeout(timers[id]); timers[id] = setTimeout(() => { $(id).textContent = ''; }, data.tunables.toast_ms); }
 const toast = words => flash('toast', words);
-function say(words, sound) { flash('caption', words); if (sound) blip(sound, 0.2); } // captions show it, screen readers always hear it
+function say(words, sound) { flash('caption', words); if (sound) play(sound); } // captions show it, screen readers always hear it
 
 // --- settings that act on the page ---
 let colours = {};
@@ -111,7 +111,7 @@ function update(dt) {
     if (Math.hypot((q.x - run.me.x) * w, (q.y - run.me.y) * h) > T.pickup_radius) continue;
     run.things.splice(run.things.indexOf(q), 1);
     const { name } = entries().find(e => e.id === q.id);
-    say(t('hud.picked_up', { name }), 880);
+    say(t('hud.picked_up', { name }), 'pickup');
     if (meet(q.id)) toast(t('hud.new_entry', { name }));
   }
   $('hud').textContent = t('hud.found', { n: run.total - run.things.length, total: run.total });
