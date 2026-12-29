@@ -18,3 +18,4 @@ Newest at the bottom. Never edit an old entry; add a new one that supersedes it.
 | 2026-12-26 | New games start as CC BY-NC 4.0 | Same as The Snowmen; change `LICENSE` and `data/credits.json` per game | |
 | 2026-12-26 | Title screens have no subtitle or tagline, only the name and the buttons. `check-data.mjs` fails on any other text there | Dan: does not like the AI-style tagline | |
 | 2026-12-26 | Every game has a licence and chooses its own; no default. Until then `LICENSE` says all rights reserved, and a `live` game fails the check | Dan: having a licence is the convention, not using the same one as The Snowmen | New games start as CC BY-NC 4.0 |
+| 2026-12-29 | Tags are `alpha-vX.X`, `beta-vX.X` or `release-vX.X.X`; a full release restarts at `1.0.0`. The tag job replaces old `vX.X` tags | Dan: stage must be visible and full release does not inherit prerelease numbers | Plain `v1.3` tags (2026-12-23) |

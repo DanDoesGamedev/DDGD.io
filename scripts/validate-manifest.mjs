@@ -17,7 +17,7 @@ for (const key of ['title', 'tag', 'detail']) {
   if (typeof m[key] !== 'string' || !m[key].trim()) errors.push(`"${key}" must be a non-empty string`);
 }
 if (!STATUSES.includes(m.status)) errors.push(`"status" must be one of ${STATUSES.join(', ')}`);
-if (typeof m.version !== 'string' || !/^\d+\.\d+(\.\d+)?$/.test(m.version)) errors.push('"version" must be a string like "1.0" or "0.2.1" (no leading v)');
+if (typeof m.version !== 'string' || !/^(\d+\.\d+|[1-9]\d*\.\d+\.\d+)$/.test(m.version)) errors.push('"version" must be "X.X" (alpha, beta) or "X.X.X" from "1.0.0" (full release), no leading v');
 else if (m.status === 'live' && parseInt(m.version, 10) < 1) errors.push('"version" must be 1.0 or above when "status" is "live"');
 if (m.order !== undefined && typeof m.order !== 'number') errors.push('"order" must be a number');
 if (m.url !== undefined && !/^https:\/\//.test(m.url)) errors.push('"url" must start with https://');
