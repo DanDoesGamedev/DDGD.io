@@ -18,6 +18,8 @@
   "tabs": { "sound": "Sound", "display": "Display", "game": "Game", "controls": "Controls", "access": "Accessibility", "extras": "Extras" },
   "settings": {
     "master": "Overall volume", "music": "Music", "ambience": "Ambience", "sfx": "Sound effects", "mute": "Mute everything",
+    "sound_test": "Sound test", "sound_test_back": "Back to sound", "sound_test_reset": "Reset these levels", "play_sound": "Play {name}",
+    "backup": "Your settings", "backup_tip": "Save your settings to a file and load it on another device. Import is for the title screen.", "export": "Export", "import": "Import", "exported": "Settings saved to {file}.", "import_bad": "That file is not a settings file for this game.",
     "text_size": "Text size", "brightness": "Brightness",
     "difficulty": "Difficulty", "difficulty_tip": "Can only be changed between games.",
     "reset_help": "Show the tutorial again", "reset_help_tip": "How to play opens by itself the next time you press Play.", "done": "Done",

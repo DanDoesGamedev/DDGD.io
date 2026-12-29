@@ -1,12 +1,13 @@
 {
-  "_about": "The settings screen: one row here is one setting. Words are in text.json. type: range, toggle, choice, keys or action. default 'motion' follows the device's reduced motion setting. locked_in_play: only between games. on: keyboard or touch, shown only there. needs: hidden until the player has seen it.",
+  "_about": "The settings screen: one row here is one setting. Words are in text.json. type: range, toggle, choice, keys, action, soundtest or backup. default 'motion' follows the device's reduced motion setting. locked_in_play: only between games. on: keyboard or touch, shown only there. needs: hidden until the player has seen it.",
   "tabs": [
     { "id": "sound", "rows": [
       { "id": "master", "type": "range", "default": 0.8 },
       { "id": "music", "type": "range", "default": 0.7 },
       { "id": "ambience", "type": "range", "default": 0.7 },
       { "id": "sfx", "type": "range", "default": 0.8 },
-      { "id": "mute", "type": "toggle", "default": false }
+      { "id": "mute", "type": "toggle", "default": false },
+      { "id": "sound_test", "type": "soundtest" }
     ] },
     { "id": "display", "rows": [
       { "id": "brightness", "type": "range", "default": 1, "min": 0.6, "max": 1.6 }
@@ -29,6 +30,7 @@
       { "id": "play_intro", "type": "action", "needs": "intro" },
       { "id": "play_outro", "type": "action", "needs": "outro" },
       { "id": "view_credits", "type": "action" },
+      { "id": "backup", "type": "backup" },
       { "id": "debug", "type": "toggle", "default": false }
     ] }
   ]

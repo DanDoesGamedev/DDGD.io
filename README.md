@@ -83,7 +83,8 @@ Title, intro, first-time help, play, pause, outro, results, settings, library an
 | Feel, live in play | Debug menu: a slider for every number in `data/tunables.json`, then *Copy tunables* | `shell/debug.js` |
 
 - **Debug menu:** Settings > Extras > Debug mode, or `?debug` in the address. Then the `` ` `` key or the Debug button.
-- **Sound:** connect to `bus('music')`, `bus('ambience')` or `bus('sfx')` from `shell/sound.js`, so the sliders work.
+- **Sound:** every effect is a row in `data/sounds.json`, played with `play('id')` from `shell/sound.js`, so it shows in the sound test with its own level. Music and loops connect to `bus('music')` or `bus('ambience')`.
+- **Your settings:** Export and Import in Settings > Extras (`shell/backup.js`). Progress is not included.
 - **Saved data:** only through `shell/store.js`. Every game shares one origin, so its keys carry the game's name.
 - **To try it locally:** `python3 -m http.server`. The pause menu comes from the hub, so it only appears once deployed.
 
