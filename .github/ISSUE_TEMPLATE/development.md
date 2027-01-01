@@ -2,12 +2,12 @@
 name: Development (with choices to review)
 about: Work that has choices or suggestions the dev ticks before it starts
 title: "GAME: "
-labels: decision
+labels: ai-needs-decision
 ---
 
 **Part of** #EPIC
 
-> **Dev:** tick one box per question under *Decide*, then add the `approved` label. No work starts before that.
+> **Dev:** tick one box per question under *Decide*, then add the `ai-approved` label. No work starts before that.
 
 ## Goal
 <!-- One sentence. -->
@@ -30,4 +30,4 @@ labels: decision
 - [ ] Works by touch at 390×844
 - [ ] New words are in `data/`, and the design docs change in the same PR
 
-<!-- No choice to make? Delete "Decide", the note at the top and the `decision` label. Write "dev", not a person's name. -->
+<!-- No choice to make? Delete "Decide", the note at the top and the `ai-needs-decision` label. Write "dev", not a person's name. -->
