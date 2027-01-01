@@ -33,7 +33,7 @@ The hub scans every **public, non-archived, non-template** DanDoesGamedev repo f
 | `tag` | yes | Short line under the card, e.g. `Walker puzzle · browser` |
 | `detail` | yes | One sentence, max 140 characters |
 | `status` | yes | `live`, `wip` or `hidden` |
-| `version` | yes | e.g. `"1.0"` (no leading v). Shown as tiny `Title v1.0` text bottom-right while playing. Convention: `0.1` new, `0.2` in development. **`live` requires `1.0` or above** (validator fails otherwise) |
+| `version` | yes | e.g. `"1.0"` (no leading v). Shown as tiny `Title v1.0` text bottom-right while playing. Two numbers for alpha (`wip`) and beta (`live`); **`live` requires `1.0` or above**. Three numbers from `1.0.0` for a full release. The hub and badge show alpha and beta with `0.` in front (`1.3` as `0.1.3`) |
 | `order` | no | Lower numbers come first (default 100) |
 | `url` | no | Play link if not this repo's Pages URL (e.g. itch.io) |
 
@@ -41,7 +41,7 @@ The hub scans every **public, non-archived, non-template** DanDoesGamedev repo f
 
 `index.html` loads `/ddgd-version.js` from the hub. It reads `title` and `version` from this game's `ddgd.json` and shows them in very small text at the bottom right. Bump `version` when you ship a notable update.
 
-Each version also gets a git tag, such as `v1.3`, on the commit that set it. The `tag` job in `deploy.yml` does this after a merge to `main`, so nobody has to remember.
+Each version also gets a git tag, `alpha-v0.0.2`, `beta-v0.1.3` or `release-v1.0.0`, on the commit that set it. A full release starts at `1.0.0`, not from the beta number. The `tag` job in `deploy.yml` does this after a merge to `main`, so nobody has to remember.
 
 If it covers something of yours:
 
